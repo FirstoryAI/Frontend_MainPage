@@ -177,15 +177,4 @@
 
 @media (max-width: 600px) {
   .backdrop { padding: 16px; }
-  .dialog { display: flex; flex-direction: column; gap: 16px; width: 100%; height: auto; max-height: calc(100dvh - 32px); padding: 64px 24px 24px; overflow-y: auto; transform: none; }
-  .closeButton { top: 16px; right: 16px; }
-  .planName, .price, .benefits, .cancelButton, .keepButton, .launchButton, .launchError { position: static; }
-  .planName { font-size: 27px; white-space: normal; }
-  .price { flex-wrap: wrap; }
-  .price span { font-size: 18px; }
-  .price strong { font-size: 25px; }
-  .divider { display: none; }
-  .benefits { gap: 8px; font-size: 18px; white-space: normal; }
-  .cancelButton, .keepButton, .launchButton { width: 100%; height: 48px; }
-  .launchError { order: 5; }
 }

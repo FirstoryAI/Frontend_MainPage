@@ -271,34 +271,11 @@
 @media (max-width: 600px) {
   .backdrop {
     padding: 16px;
-    overflow-y: auto;
   }
 
   .dialog {
-    width: min(100%, 480px);
-    height: auto;
-    max-height: calc(100dvh - 32px);
-    padding: 24px 20px 28px;
-    overflow-y: auto;
-    transform: none;
+    width: 560px;
   }
-
-  .title, .label, .ageField, .traitRows,
-  .customTraitField, .favoriteChips, .favoriteInputRow,
-  .saveButton, .saveError { position: static; }
-  .title { margin: 0 48px 24px 0; font-size: 25px; }
-  .closeButton { position: absolute; top: 18px; right: 18px; left: auto; }
-  .label { display: block; margin: 20px 0 10px; font-size: 18px; white-space: normal; }
-  .ageField { width: min(155px, 100%); }
-  .traitRows { gap: 8px; }
-  .traitRow { height: auto; flex-wrap: wrap; gap: 8px; white-space: normal; }
-  .traitChip { min-height: 38px; padding: 6px 12px; font-size: 15px; text-align: left; }
-  .customTraitField { width: 100%; height: auto; margin-top: 12px; }
-  .customTraitInput { height: 78px; }
-  .favoriteChips { height: auto; flex-wrap: wrap; gap: 8px; }
-  .favoriteInputRow { width: 100%; margin-top: 12px; }
-  .favoriteInput { min-width: 0; flex: 1; }
-  .saveButton { display: block; margin: 28px 0 0 auto; }
 }
 
 .saveError {
@@ -310,8 +287,4 @@
   color: #a34439;
   font-size: 14px;
   line-height: 1.4;
-}
-
-@media (max-width: 600px) {
-  .saveError { position: static; width: auto; margin: 16px 0 0; }
 }
