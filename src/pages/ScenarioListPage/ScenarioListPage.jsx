@@ -1,10 +1,11 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import Sidebar from '../../components/layout/Sidebar';
 import NotificationBell from '../../components/layout/NotificationBell';
 import HomeScenarioModal from '../../features/home/components/HomeScenarioModal';
 import { useSignedIn } from '../../features/auth/useSignedIn';
 import { listScenarios, scenarioCategoryLabel } from '../../features/home/scenarios';
+import { preloadSampleThumb, preloadSampleThumbsWhenIdle } from '../../features/home/sampleStories';
 import { categories, categoryDisplayNames, lockedCategories } from '../../features/story/constants';
 import iconLock from '../../assets/icons/icon-lock.svg';
 import iconBack from '../../assets/images/scenarios/day-design/back-arrow.svg';
@@ -35,6 +36,9 @@ function ScenarioListPage() {
   const guest = isSignedIn === false;
   const [activeFilter, setActiveFilter] = useState(ALL);
   const [selectedScenario, setSelectedScenario] = useState(null);
+
+  // 목록이 다 뜬 뒤 쉬는 틈에 예시 동화 팝업 표지를 받아 둬요. (#261)
+  useEffect(() => preloadSampleThumbsWhenIdle(), []);
 
   const visibleScenarios =
     activeFilter === ALL
@@ -109,6 +113,9 @@ function ScenarioListPage() {
                       type="button"
                       aria-haspopup="dialog"
                       aria-label={`${scenarioCategoryLabel(scenario)}: ${scenario.accessibleTitle}`}
+                      // 팝업을 열기 직전(손을 올리거나 누를 때) 표지를 먼저 받아 둬요. (#261)
+                      onPointerEnter={() => preloadSampleThumb(scenario.id)}
+                      onFocus={() => preloadSampleThumb(scenario.id)}
                       onClick={() => setSelectedScenario(scenario)}
                     >
                       <span className={styles.category}>{scenarioCategoryLabel(scenario)}</span>

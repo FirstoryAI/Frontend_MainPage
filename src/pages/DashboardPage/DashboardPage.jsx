@@ -8,6 +8,7 @@ import HomeScenarioModal from '../../features/home/components/HomeScenarioModal'
 import LaunchNoticeModal from '../../features/home/components/LaunchNoticeModal';
 import SubscriptionModal from '../../features/profile/components/SubscriptionModal';
 import { listScenarios, scenarioCategoryLabel } from '../../features/home/scenarios';
+import { preloadSampleThumb, preloadSampleThumbsWhenIdle } from '../../features/home/sampleStories';
 import { PRIMARY_COPY, SET_COUNT, useConveyor } from '../../features/home/hooks/useConveyor';
 import { hasSeenOnboarding, markOnboardingSeen } from '../../features/onboarding/onboardingSeen';
 import { useStoryGeneration } from '../../features/story/generation/useStoryGeneration';
@@ -156,6 +157,9 @@ function DashboardPage({ guest = false }) {
     startStory();
   };
 
+  // 홈이 다 뜬 뒤 쉬는 틈에 예시 동화 팝업 표지를 받아 둬서, 팝업을 처음 열어도 표지가 바로 보여요. (#261)
+  useEffect(() => preloadSampleThumbsWhenIdle(), []);
+
   const { viewportRef, trackRef, handlers: conveyorHandlers } = useConveyor({
     setSize: conveyorScenarios.length,
     paused: selectedScenario !== null || storyModal !== null || onboardingOpen,
@@ -240,6 +244,9 @@ function DashboardPage({ guest = false }) {
                       data-scenario-id={scenario.id}
                       aria-haspopup="dialog"
                       aria-label={`${scenarioCategoryLabel(scenario)}: ${scenario.accessibleTitle}`}
+                      // 팝업을 열기 직전(손을 올리거나 누를 때) 표지를 먼저 받아 둬요. (#261)
+                      onPointerEnter={() => preloadSampleThumb(scenario.id)}
+                      onFocus={() => preloadSampleThumb(scenario.id)}
                       // 이어 붙인 카드는 모양만 같고 읽거나 포커스를 받지 않아요.
                       aria-hidden={copy !== PRIMARY_COPY || index >= listScenarios.length ? 'true' : undefined}
                       tabIndex={copy !== PRIMARY_COPY || index >= listScenarios.length ? -1 : undefined}
