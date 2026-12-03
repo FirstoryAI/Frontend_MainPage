@@ -11,7 +11,7 @@ import sampleStoryCover from '../../../assets/images/sample-story-cover.png';
 import bookCoverStyles from '../../story/components/BookCover.module.css';
 import StoryReader from '../../story/components/StoryReader';
 import { isNarrationEnabled, saveNarrationEnabled, unlockNarration } from '../../story/narration';
-import { sampleStories } from '../sampleStories';
+import { preloadSampleReader, sampleStories } from '../sampleStories';
 import { scenarioPopupContent } from '../scenarioPopupContent';
 import styles from './HomeScenarioModal.module.css';
 
@@ -36,6 +36,8 @@ function HomeScenarioModal({ scenario, onClose, onStart }) {
   const hasSample = Boolean(sampleStory.pages?.length);
   // 앞·뒤표지가 다 있으면 아이와 읽기처럼 덮인 앞표지(0쪽)로 열고, 마지막 쪽 다음에 뒤표지로 덮어요. (#235)
   const hasCovers = Boolean(sampleStory.coverUrl && sampleStory.backCoverUrl);
+  // 팝업은 작은 표지로 보여주고, 그동안 책 읽기에서 펼칠 큰 표지를 받아 둬요. (#261)
+  const popupCover = sampleStory.thumbUrl ?? sampleStory.coverUrl;
   const dialogueIcons = {
     friend: dialogueFriend,
     emotion: dialogueEmotion,
@@ -55,6 +57,10 @@ function HomeScenarioModal({ scenario, onClose, onStart }) {
   }, [closing, onClose]);
 
   useEffect(() => () => window.clearTimeout(closeTimerRef.current), []);
+
+  useEffect(() => {
+    preloadSampleReader(scenario.id);
+  }, [scenario.id]);
 
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
@@ -141,16 +147,16 @@ function HomeScenarioModal({ scenario, onClose, onStart }) {
               >
                 <span
                   className={`${styles.coverFrame} ${bookCoverStyles.bookCover}`}
-                  style={{ '--cover': `url(${JSON.stringify(sampleStory.coverUrl)})` }}
+                  style={{ '--cover': `url(${JSON.stringify(popupCover)})` }}
                 >
                   <span className={bookCoverStyles.bookFace}>
                     <span className={bookCoverStyles.bookArt}>
-                      <img className={styles.cover} src={sampleStory.coverUrl} alt="" />
+                      <img className={styles.cover} src={popupCover} alt="" />
                     </span>
                   </span>
                 </span>
               </button>
-            ) : <img className={styles.cover} src={sampleStory.coverUrl} alt={`${sampleStory.title} 표지`} />}
+            ) : <img className={styles.cover} src={popupCover} alt={`${sampleStory.title} 표지`} />}
             <figcaption className={styles.sampleCaption}>
               <img src={iconInfo} alt="" />
               예시 동화 &lt;{sampleStory.title}&gt;
