@@ -146,11 +146,18 @@
   }
 
   .panel {
-    top: calc(100% + 8px);
-    right: 0;
-    left: 0;
+    position: fixed;
+    top: calc(var(--header-height-mobile) + 12px);
+    right: 16px;
+    left: 16px;
     width: auto;
-    max-height: 70vh;
+    max-height: calc(100dvh - var(--header-height-mobile) - 28px);
+    padding: 20px 12px 12px;
+  }
+
+  .empty {
+    padding: 28px 16px 36px;
+    word-break: keep-all;
   }
 }
 
