@@ -283,17 +283,17 @@
     transform: none;
   }
 
-  .title, .label, .ageField, .traitRows,
-  .customTraitField, .favoriteChips, .favoriteInputRow,
+  .title, .label, .traitRows,
+  .favoriteChips, .favoriteInputRow,
   .saveButton, .saveError { position: static; }
   .title { margin: 0 48px 24px 0; font-size: 25px; }
   .closeButton { position: absolute; top: 18px; right: 18px; left: auto; }
   .label { display: block; margin: 20px 0 10px; font-size: 18px; white-space: normal; }
-  .ageField { width: min(155px, 100%); }
+  .ageField { position: relative; top: auto; left: auto; width: min(155px, 100%); }
   .traitRows { gap: 8px; }
   .traitRow { height: auto; flex-wrap: wrap; gap: 8px; white-space: normal; }
   .traitChip { min-height: 38px; padding: 6px 12px; font-size: 15px; text-align: left; }
-  .customTraitField { width: 100%; height: auto; margin-top: 12px; }
+  .customTraitField { position: relative; top: auto; left: auto; width: 100%; height: auto; margin-top: 12px; }
   .customTraitInput { height: 78px; }
   .favoriteChips { height: auto; flex-wrap: wrap; gap: 8px; }
   .favoriteInputRow { width: 100%; margin-top: 12px; }
