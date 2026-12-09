@@ -76,8 +76,8 @@
   .topbar { top: -50px; right: 94px; height: 40px; gap: 16px; }
   .avatarButton { flex-basis: 40px; width: 40px; height: 40px; }
   .avatarButton img { width: 40px; height: 40px; }
-  .heading { height: auto; margin: 0; padding-left: 34px; }
-  .back { top: 0; left: 0; width: 15px; height: 27px; }
+  .heading { height: auto; margin: 0; padding-left: 0; }
+  .back { position: fixed; z-index: 11; top: 20px; left: 14px; display: grid; width: 44px; height: 44px; place-items: center; }
   .back img { width: 15px; height: 27px; }
   .title { position: static; font-size: 27px; }
   .description { position: static; margin-top: 18px; font-size: 15px; line-height: 23px; white-space: normal; }
@@ -89,7 +89,6 @@
 }
 @media (max-width: 550px) {
   .main { padding-right: 16px; padding-left: 16px; }
-  .heading { padding-left: 28px; }
   .title { font-size: 24px; }
   .description { font-size: 14px; }
   .grid { --u: 1px; grid-template-columns: 235.55px; gap: 24px; }
