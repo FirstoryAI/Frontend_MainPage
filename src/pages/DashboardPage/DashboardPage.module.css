@@ -86,14 +86,14 @@
 }
 @media (max-width: 900px) {
   .page { height: auto; min-height: 100vh; min-height: 100dvh; overflow: visible; }
-  /* 위쪽 84px 줄(Sidebar)이 shell 안에 있어서, 본문을 100vh로 잡으면 화면보다 84px 길어져 아이패드에서 스크롤이 생겨요. 줄 높이만큼 빼요. */
+  /* 위쪽 72px 줄(Sidebar)이 shell 안에 있어서, 본문을 100vh로 잡으면 화면보다 72px 길어져 아이패드에서 스크롤이 생겨요. 줄 높이만큼 빼요. */
   .shell { height: auto; min-height: 100vh; min-height: 100dvh; }
-  .main { height: auto; min-height: calc(100vh - 84px); min-height: calc(100dvh - 84px); }
+  .main { height: auto; min-height: calc(100vh - 72px); min-height: calc(100dvh - 72px); }
   .dayBackground { top: 30px; left: auto; right: -410px; width: 980px; height: auto; opacity: .65; }
   .treeCanopy { display: none; }
-  /* 로고·+ 버튼은 위쪽 84px 줄(Sidebar)에 있고 이 영역은 그 아래에서 시작해서, 84px 올려 같은 줄(화면 위 22px)에 놓아요. (서재와 같은 자리)
+  /* 로고·+ 버튼은 위쪽 72px 줄(Sidebar)에 있고 이 영역은 그 아래에서 시작해서, 72px 올려 같은 줄(화면 위 22px)에 놓아요. (서재와 같은 자리)
      밝은 배경이라 로그인 글씨는 흰색 대신 본문 색이에요. */
-  .topbar { top: calc(22px - 84px); right: 92px; height: 40px; gap: 16px; }
+  .topbar { top: calc(22px - 72px); right: 92px; height: 40px; gap: 16px; }
   .loginLink { color: var(--home-text); font-size: 17px; }
   .avatarButton { width: 40px; height: 40px; }
   .avatar { width: 45px; height: 45px; margin: 0 0 0 -2.5px; }

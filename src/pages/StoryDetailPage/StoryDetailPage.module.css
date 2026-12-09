@@ -235,7 +235,7 @@
 /* ---------- 패드 세로·휴대폰 ---------- */
 @media (max-width: 900px) {
   .page { overflow-y: auto; }
-  .sidebarLayer { position: relative; inset: auto; width: auto; height: 84px; }
+  .sidebarLayer { position: relative; inset: auto; width: auto; height: 72px; }
   .topbar { top: 22px; right: 92px; height: 40px; gap: 16px; }
   .avatarButton { width: 40px; height: 40px; }
   .avatar { width: 45px; height: 45px; margin: 0 0 0 -2.5px; }
