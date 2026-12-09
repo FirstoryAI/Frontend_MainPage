@@ -144,6 +144,8 @@
   border-radius: 14px;
   font-size: 14px;
   text-align: center;
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 
 .choice,
@@ -267,6 +269,10 @@
 
   .listDialog {
     padding-top: 60px;
+  }
+
+  .empty span {
+    display: block;
   }
 }
 
