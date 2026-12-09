@@ -62,7 +62,10 @@ function StoryDraftModal({
                 </button>
               ))}
               {drafts.length === 0 && (
-                <p className={styles.empty}>저장한 동화가 아직 없어요. 새로운 동화를 만들어 보세요.</p>
+                <p className={styles.empty}>
+                  <span>저장한 동화가 아직 없어요.</span>{' '}
+                  <span>새로운 동화를 만들어 보세요.</span>
+                </p>
               )}
             </div>
             <button className={styles.primary} type="button" onClick={onStartNew}>새로운 동화 만들기</button>
