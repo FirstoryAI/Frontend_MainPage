@@ -185,7 +185,7 @@
   overflow: hidden;
   color: white;
   font: 400 20px/1.55 var(--font-body);
-  text-align: center;
+  text-align: left;
   word-break: keep-all;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 6;
