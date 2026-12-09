@@ -72,6 +72,7 @@
 @media (max-width: 900px) {
   .background { object-position: center bottom; }
   .main { height: calc(100% - 72px); padding: 24px 22px 0; }
+  .content { overflow-y: auto; overscroll-behavior-y: contain; }
   .topbar { top: -50px; right: 94px; height: 40px; gap: 16px; }
   .avatarButton { flex-basis: 40px; width: 40px; height: 40px; }
   .avatarButton img { width: 40px; height: 40px; }
@@ -80,9 +81,9 @@
   .back img { width: 15px; height: 27px; }
   .title { position: static; font-size: 27px; }
   .description { position: static; margin-top: 18px; font-size: 15px; line-height: 23px; white-space: normal; }
-  .filters { gap: 9px; margin: 24px 0 0; }
+  .filters { position: sticky; z-index: 4; top: 0; gap: 9px; margin: 24px 0 0; background: rgb(255 249 244 / 96%); }
   .filter { min-height: 38px; padding: 0 17px; font-size: 14px; }
-  .gridArea { max-width: none; margin: 18px 0 0; }
+  .gridArea { flex: none; max-width: none; margin: 18px 0 0; overflow: visible; scrollbar-gutter: auto; }
   .grid { --u: min(1px, calc(100cqw / 508)); grid-template-columns: repeat(2, calc(235.55 * var(--u))); justify-content: center; gap: 26px 36.98px; }
   .grid > li:last-child { margin-bottom: 100px; }
 }
