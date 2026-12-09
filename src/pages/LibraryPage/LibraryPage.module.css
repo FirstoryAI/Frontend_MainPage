@@ -494,8 +494,7 @@ button.book:hover { transform: translateY(-4px); }
   .avatar { width: 45px; height: 45px; margin: 0 0 0 -2.5px; }
   .content { padding: 24px 16px 0; }
   .title { font-size: 28px; }
-  .filters { flex-wrap: nowrap; gap: 10px; margin: 20px -16px 0; padding: 0 16px 4px; overflow-x: auto; scrollbar-width: none; }
-  .filters::-webkit-scrollbar { display: none; }
+  .filters { gap: 10px; margin: 20px 0 0; padding-bottom: 4px; }
   .filter { padding: 8px 16px; font-size: 15px; }
   .shelves { margin-top: 28px; }
   .shelf { width: 100%; }
