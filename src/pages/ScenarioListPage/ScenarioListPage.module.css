@@ -71,8 +71,8 @@
 }
 @media (max-width: 900px) {
   .background { object-position: center bottom; }
-  .main { height: calc(100% - 84px); padding: 26px 22px 0; }
-  .topbar { top: -62px; right: 94px; height: 40px; gap: 16px; }
+  .main { height: calc(100% - 72px); padding: 24px 22px 0; }
+  .topbar { top: -50px; right: 94px; height: 40px; gap: 16px; }
   .avatarButton { flex-basis: 40px; width: 40px; height: 40px; }
   .avatarButton img { width: 40px; height: 40px; }
   .heading { height: auto; margin: 0; padding-left: 34px; }
