@@ -2,7 +2,9 @@
 
 ![FIRSTORY 대표 이미지](./public/images/firstory-cover.png)
 
-아이의 경험을 바탕으로 보호자와 아이가 대화를 시작하고, 함께 읽을 맞춤형 동화를 만드는 서비스 FIRSTORY의 프런트엔드입니다.
+**공식 사이트:** [FIRSTORY](https://www.firstoryofficial.com/)
+
+아이의 경험을 바탕으로 보호자와 아이가 대화를 시작하고, 함께 읽을 맞춤형 동화를 만드는 서비스 FIRSTORY의 프론트엔드입니다.
 
 ## 주요 기능
 
@@ -34,7 +36,7 @@ npm install
 npm run dev:mock
 ```
 
-브라우저에서 [http://localhost:5173](http://localhost:5173)을 엽니다. `dev:mock`은 프런트엔드와 개발용 모의 API를 함께 실행하므로 실제 서버 계정 없이 화면 흐름을 확인할 수 있습니다.
+브라우저에서 [http://localhost:5173](http://localhost:5173)을 엽니다. `dev:mock`은 프론트엔드와 개발용 모의 API를 함께 실행하므로 실제 서버 계정 없이 화면 흐름을 확인할 수 있습니다.
 
 - 이메일 인증 번호는 `000000`이며, 모의 환경에서는 임의의 이메일과 비밀번호를 사용할 수 있습니다.
 - 동화는 처음부터 비어 있습니다. 샘플 동화가 필요하면 `npm run dev:mock -- --seed`로 실행하세요.
@@ -128,6 +130,6 @@ src/
 
 scripts/
 ├── mock-api.mjs         # 개발용 모의 API 서버
-├── dev-mock.mjs         # 모의 API와 프런트엔드 동시 실행
+├── dev-mock.mjs         # 모의 API와 프론트엔드 동시 실행
 └── check-api.mjs        # API 점검 스크립트
 ```
